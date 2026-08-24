@@ -26,5 +26,12 @@
     "category": "Utility",
     "desc": "Phiên bản ZIO Hub tối ưu dành cho PC.",
     "code": "loadstring(game:HttpGet(\"https://raw.githubusercontent.com/hihihaha1235/zioiambitv2/refs/heads/main/ziohub\"))()"
+  },
+  {
+    "id": 5,
+    "title": "Street Life Remastered (FrostByte)",
+    "category": "Utility",
+    "desc": "Full chức năng (Yêu cầu Get Key).",
+    "code": "loadstring(game:HttpGet(\"https://rawscripts.net/raw/Street-Life-Remastered-FrostByte-58651\"))()"
   }
 ]
