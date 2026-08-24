@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZIOwed - Script Hub</title>
+    <style>
+        :root {
+            --bg-color: #0d0f17;
+            --card-bg: #161b26;
+            --accent-glow: linear-gradient(135deg, #ff007f, #7928ca, #00dfd8);
+            --text-color: #f1f5f9;
+            --text-muted: #94a3b8;
+            --danger-color: #ff4757;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            background: rgba(22, 27, 38, 0.6);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            margin-bottom: 25px;
+        }
+
+        .logo {
+            font-size: 3rem;
+            font-weight: 900;
+            background: var(--accent-glow);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Form Upload Script */
+        .upload-section {
+            max-width: 800px;
+            margin: 0 auto 30px auto;
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .upload-section h2 {
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            color: #00dfd8;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: #0d0f17;
+            color: white;
+            outline: none;
+        }
+
+        .form-control:focus {
+            border-color: #7928ca;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            height: 70px;
+        }
+
+        .btn-upload {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: var(--accent-glow);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        /* Thanh Tìm kiếm & Lọc */
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            max-width: 1000px;
+            margin: 0 auto 25px auto;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 200px;
+            padding: 10px 18px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: var(--card-bg);
+            color: white;
+            outline: none;
+        }
+
+        .category-btn {
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: none;
+            background: var(--card-bg);
+            color: var(--text-muted);
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .category-btn.active, .category-btn:hover {
+            background: var(--accent-glow);
+            color: white;
+        }
+
+        /* Danh sách Card Script */
+        .script-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .script-card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+        }
+
+        .script-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 3px;
+            background: var(--accent-glow);
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 3px 8px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #00dfd8;
+            margin-bottom: 8px;
+        }
+
+        .title {
+            font-size: 1.2rem;
+            margin-bottom: 6px;
+        }
+
+        .description {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+            min-height: 38px;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-copy {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            background: var(--accent-glow);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-delete {
+            padding: 10px 12px;
+            border: none;
+            border-radius: 8px;
+            background: var(--danger-color);
+            color: white;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">ZIOwed</div>
+        <p style="color: var(--text-muted);">Hệ Thống Upload & Chia Sẻ Script Roblox</p>
+    </header>
+
+    <!-- Form Upload Trực Tiếp -->
+    <div class="upload-section">
+        <h2>➕ Upload Script Mới</h2>
+        <form id="uploadForm">
+            <div class="form-group">
+                <label>Tên Script:</label>
+                <input type="text" id="scriptTitle" class="form-control" placeholder="Ví dụ: Blox Fruits Auto Farm..." required>
+            </div>
+            <div class="form-group">
+                <label>Phân loại mục:</label>
+                <select id="scriptCategory" class="form-control">
+                    <option value="Auto Farm">Auto Farm</option>
+                    <option value="PVP">PVP</option>
+                    <option value="Utility">Tiện Ích</option>
+                    <option value="Khác">Khác</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Mô tả ngắn:</label>
+                <input type="text" id="scriptDesc" class="form-control" placeholder="Mô tả các tính năng chính..." required>
+            </div>
+            <div class="form-group">
+                <label>Mã Script (Code hoặc loadstring):</label>
+                <textarea id="scriptCode" class="form-control" placeholder="loadstring(game:HttpGet(...))()" required></textarea>
+            </div>
+            <button type="submit" class="btn-upload">🚀 Đăng Script Lên Web</button>
+        </form>
+    </div>
+
+    <!-- Bộ lọc & Tìm kiếm -->
+    <div class="controls">
+        <input type="text" id="searchInput" class="search-box" placeholder="Tìm kiếm script...">
+        <button class="category-btn active" onclick="filterCategory('all')">Tất Cả</button>
+        <button class="category-btn" onclick="filterCategory('Auto Farm')">Auto Farm</button>
+        <button class="category-btn" onclick="filterCategory('PVP')">PVP</button>
+        <button class="category-btn" onclick="filterCategory('Utility')">Tiện Ích</button>
+    </div>
+
+    <!-- Danh Sách Hiển Thị -->
+    <div class="script-grid" id="scriptGrid"></div>
+
+    <script>
+        // Lấy danh sách script từ Bộ nhớ trình duyệt (localStorage)
+        let scripts = JSON.parse(localStorage.getItem('ziowed_scripts')) || [
+            {
+                id: 1,
+                title: 'Blox Fruits Auto Train Mẫu',
+                category: 'Auto Farm',
+                desc: 'Script tự động tập luyện và gom mob.',
+                code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/example/script.lua"))()'
+            }
+        ];
+
+        // Hiển thị các script ra giao diện
+        function renderScripts(filterCat = 'all', searchQuery = '') {
+            const grid = document.getElementById('scriptGrid');
+            grid.innerHTML = '';
+
+            scripts.forEach((item, index) => {
+                const matchCategory = (filterCat === 'all' || item.category === filterCat);
+                const matchSearch = item.title.toLowerCase().includes(searchQuery) || item.desc.toLowerCase().includes(searchQuery);
+
+                if (matchCategory && matchSearch) {
+                    const card = document.createElement('div');
+                    card.className = 'script-card';
+                    card.innerHTML = `
+                        <span class="tag">${item.category}</span>
+                        <h3 class="title">${item.title}</h3>
+                        <p class="description">${item.desc}</p>
+                        <div class="card-actions">
+                            <button class="btn-copy" onclick="copyCode(${index})">Copy Script</button>
+                            <button class="btn-delete" onclick="deleteScript(${index})">🗑️</button>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                }
+            });
+        }
+
+        // Xử lý Sự kiện Upload Script Mới
+        document.getElementById('uploadForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const newScript = {
+                id: Date.now(),
+                title: document.getElementById('scriptTitle').value,
+                category: document.getElementById('scriptCategory').value,
+                desc: document.getElementById('scriptDesc').value,
+                code: document.getElementById('scriptCode').value
+            };
+
+            scripts.unshift(newScript);
+            localStorage.setItem('ziowed_scripts', JSON.stringify(scripts));
+            
+            renderScripts();
+            this.reset();
+            alert('Đã đăng script lên trang web thành công!');
+        });
+
+        // Sao chép Mã Script
+        function copyCode(index) {
+            navigator.clipboard.writeText(scripts[index].code);
+            alert('Đã chép đoạn mã script!');
+        }
+
+        // Xóa Script
+        function deleteScript(index) {
+            if (confirm('Bạn có chắc muốn xóa script này không?')) {
+                scripts.splice(index, 1);
+                localStorage.setItem('ziowed_scripts', JSON.stringify(scripts));
+                renderScripts();
+            }
+        }
+
+        // Lọc theo danh mục
+        function filterCategory(cat) {
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.innerText.includes(cat) || (cat === 'all' && btn.innerText === 'Tất Cả'));
+            });
+            renderScripts(cat, document.getElementById('searchInput').value.toLowerCase());
+        }
+
+        // Tìm kiếm theo từ khóa
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            renderScripts('all', e.target.value.toLowerCase());
+        });
+
+        // Chạy lần đầu
+        renderScripts();
+    </script>
+</body>
+</html>
