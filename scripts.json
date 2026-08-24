@@ -1,16 +1,30 @@
 [
   {
     "id": 1,
-    "title": "Blox Fruits Auto Train",
+    "title": "Auto Gym",
     "category": "Auto Farm",
-    "desc": "Script tự động tập luyện và gom mob tối ưu.",
-    "code": "loadstring(game:HttpGet('https://raw.githubusercontent.com/example/script.lua'))()"
+    "desc": "Script tự động tập luyện (Auto Gym).",
+    "code": "loadstring(game:HttpGet(\"https://raw.githubusercontent.com/zioz37015-ctrl/autogym/refs/heads/main/scripbyzio\"))()"
   },
   {
     "id": 2,
-    "title": "Anti-AFK & FPS Booster",
+    "title": "Treo LV VIP",
+    "category": "Auto Farm",
+    "desc": "Script hỗ trợ treo level VIP tối ưu.",
+    "code": "loadstring(game:HttpGet(\"https://raw.githubusercontent.com/hihihaha1235/treolvvip/refs/heads/main/scripbyZIO\"))()"
+  },
+  {
+    "id": 3,
+    "title": "Script By ZIO (Có Key)",
     "category": "Utility",
-    "desc": "Tối ưu dung lượng RAM và chống văng game 24/7.",
-    "code": "loadstring(game:HttpGet('https://raw.githubusercontent.com/example/afk.lua'))()"
+    "desc": "Key kích hoạt: scripbyzio",
+    "code": "loadstring(game:HttpGet(\"https://raw.githubusercontent.com/hihihaha1235/scripbyZIOzz/refs/heads/main/scripbyzio\"))()"
+  },
+  {
+    "id": 4,
+    "title": "ZIO Hub (Iam PC)",
+    "category": "Utility",
+    "desc": "Phiên bản ZIO Hub tối ưu dành cho PC.",
+    "code": "loadstring(game:HttpGet(\"https://raw.githubusercontent.com/hihihaha1235/zioiambitv2/refs/heads/main/ziohub\"))()"
   }
 ]
