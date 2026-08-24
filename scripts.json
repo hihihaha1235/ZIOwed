@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "title": "Blox Fruits Auto Train",
+    "category": "Auto Farm",
+    "desc": "Script tự động tập luyện và gom mob tối ưu.",
+    "code": "loadstring(game:HttpGet('https://raw.githubusercontent.com/example/script.lua'))()"
+  },
+  {
+    "id": 2,
+    "title": "Anti-AFK & FPS Booster",
+    "category": "Utility",
+    "desc": "Tối ưu dung lượng RAM và chống văng game 24/7.",
+    "code": "loadstring(game:HttpGet('https://raw.githubusercontent.com/example/afk.lua'))()"
+  }
+]
