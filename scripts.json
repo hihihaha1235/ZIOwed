@@ -33,5 +33,12 @@
     "category": "Utility",
     "desc": "Full chức năng (Yêu cầu Get Key).",
     "code": "loadstring(game:HttpGet(\"https://rawscripts.net/raw/Street-Life-Remastered-FrostByte-58651\"))()"
+  },
+  {
+    "id": 6,
+    "title": "Ăn Mentos Siêu Tốc",
+    "category": "Auto Farm",
+    "desc": "Script tự động ăn mentos tốc độ cao.",
+    "code": "loadstring(game:HttpGet(\"https://raw.githubusercontent.com/zioz37015-ctrl/anmentos/refs/heads/main/zioscrip\"))()"
   }
 ]
