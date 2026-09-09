@@ -40,5 +40,12 @@
     "category": "Auto Farm",
     "desc": "Script tự động ăn mentos tốc độ cao.",
     "code": "loadstring(game:HttpGet(\"https://raw.githubusercontent.com/zioz37015-ctrl/anmentos/refs/heads/main/zioscrip\"))()"
+  },
+  {
+    "id": 7,
+    "title": "Treo LV v3",
+    "category": "Auto Farm",
+    "desc": "Script treo level v3 tối ưu mới nhất.",
+    "code": "loadstring(game:HttpGet(\"https://raw.githubusercontent.com/hihihaha1235/treolv3/refs/heads/main/scripbyzio\"))()"
   }
 ]
